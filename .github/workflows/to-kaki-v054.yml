@@ -1,0 +1,29 @@
+name: to kaki
+on:
+  push:
+    branches: [to-kaki]
+    paths: ['.github/workflows/to-kaki-v054.yml']
+permissions:
+  contents: write
+concurrency:
+  group: to-kaki-v054
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Build and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://raw.githubusercontent.com/shazhudao1412/MAGI-Desktop/77e4442b2e4afabe706377e44f94483a9374204f/tools/repack-to-kaki-v054.sh' -o "$RUNNER_TEMP/repack.sh"
+          bash "$RUNNER_TEMP/repack.sh" "$RUNNER_TEMP/to-kaki-release"
+      - name: Publish pre-release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/to-kaki-release"
+          gh release create to-kaki-v0.5.4 to-kaki.dmg to-kaki.dmg.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "to kaki" --notes "to kaki"
