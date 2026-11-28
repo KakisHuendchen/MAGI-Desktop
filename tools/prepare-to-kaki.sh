@@ -99,7 +99,7 @@ const boot='engine/boot-v050.mjs';
 let b=read(boot);
 if(!b.includes('PURIN_BOOT_READY_052')){
   b=replace(b,'let themeResult050=null;','let themeResult050=null;\nlet themeChild050=null;\n// PURIN_BOOT_READY_052');
-  b=replace(b,"stdio:'inherit'","stdio:['ignore','pipe','inherit']");
+  b=replace(b,"env:process.env,\n      stdio:'inherit'","env:process.env,\n      stdio:['ignore','pipe','inherit']");
   b=replace(b,"  child.once('error',()=>{","  themeChild050=child;\n  let tail052='';\n  child.stdout.on('data',chunk=>{\n    process.stdout.write(chunk);\n    tail052=(tail052+chunk.toString()).slice(-8192);\n    if(tail052.includes('PURIN_LIVE_COLORS_OK'))themeResult050=true;\n  });\n  child.once('error',()=>{");
   b=replace(b,'themeResult050=code===0;','if(themeResult050!==true)themeResult050=false;');
   b=replace(b,'    connection050.close();\n  }\n}',"    connection050.close();\n  }\n  if(themeChild050&&themeChild050.exitCode===null&&themeResult050!==null)themeChild050.kill('SIGTERM');\n}");
