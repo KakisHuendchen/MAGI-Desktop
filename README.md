@@ -79,25 +79,33 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ## 安装方式
 
-**本机测试版已公开发布为 Pre-release，但尚未通过正式发行验收。Homebrew 安装仍未启用。**
+**当前已开放实验性测试版安装渠道，不属于已完成正式验收的发行版。** 仅限 Apple Silicon ARM64、macOS 26.5（26.5.0）；请先安装官方 ChatGPT 并登录自己的账号。记录的客户端版本为 26.1120.50957（Build 30866）。
 
-- [查看已发布测试版 / Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases/tag/v1.0.0-local-test)：DMG 附件已公开；仅供知悉风险的测试者评估，不是已验收的正式安装包。
-- [Homebrew Tap 与 Cask 草稿](https://github.com/shazhudao1412/homebrew-tap)：独立公开仓库已建立，Cask 保持禁用。下列是未来验收通过后的目标命令，**现在不能安装**：
+### 方式一：Homebrew
 
 ```bash
 brew install --cask shazhudao1412/tap/magi-desktop
 ```
 
-公开版本必须先解决 NERV 素材再分发授权（或移除未经授权素材）、完成本地 CDP 安全加固及独立 Mac 安装验收。届时 Cask 将使用最终已发布 DMG 的精确 URL 和重新核验的 SHA-256，之后才解除禁用。
+[Homebrew Tap](https://github.com/shazhudao1412/homebrew-tap) 已公开并启用实验性 Cask。下载地址和 SHA-256 已与 GitHub 发行附件信息核对，尚未在独立 Mac 上实际执行安装验证。
 
-未来开放后的安装步骤：
+### 方式二：直接下载 DMG
 
-1. 先安装官方 ChatGPT 桌面客户端，使用自己的账号登录。当前仅记录了 ARM64、macOS 26.5、ChatGPT 26.1120.50957（Build 30866）的本机测试，不承诺其他版本兼容性。
-2. 下载经过验收的 ARM64 DMG，并核对配套 SHA-256。
-3. 打开 DMG，将 MAGI Desktop.app 拖入 Applications；保存工作并完全退出 ChatGPT，再打开 MAGI Desktop。
-4. 当前测试构建采用 ad-hoc 签名，未经过 Apple 公证。Homebrew 不会消除这一限制。若系统拦截，先核对来源和风险；系统允许时可在「系统设置 → 隐私与安全性」对该应用单独选择「仍要打开」。无需且不应全局关闭 Gatekeeper，也不要全局移除隔离属性。受管理设备可能不允许此操作。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+[下载 macOS ARM64 测试版 DMG](https://github.com/shazhudao1412/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg) · [发行说明](https://github.com/shazhudao1412/MAGI-Desktop/releases/tag/v1.0.0-local-test) · [SHA-256](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)
 
-当前本机测试 DMG 的 SHA-256 见[校验文件](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)。此校验只证明文件一致，不代表素材授权、安全或跨设备验收通过；重新构建后必须更新校验值。
+打开 DMG，将 MAGI Desktop.app 拖入 Applications。无需预装 Node.js 或 Homebrew。
+
+### 启动
+
+保存工作，完全退出官方 ChatGPT（Command + Q），双击应用程序目录中的 MAGI Desktop。也可运行：
+
+```bash
+open -a "MAGI Desktop"
+```
+
+测试包采用 ad-hoc 签名，未经 Apple 公证。Homebrew 不会消除此限制。若 macOS 拦截，请先核对来源及风险；系统允许时可在「系统设置 → 隐私与安全性」对该应用单独批准。不要关闭 Gatekeeper 或全局移除隔离属性。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
+本测试版本尚待素材再分发权、上游许可、安全加固和独立 Mac 安装验收。请在了解限制后测试，不要将 SHA-256 一致理解为安全认证。
 
 ## 恢复原版与卸载
 
@@ -141,7 +149,7 @@ Visual inspiration: *Neon Genesis Evangelion*. This fan project is not affiliate
 
 Recorded local test target: macOS 26.5, Apple Silicon ARM64, ChatGPT Desktop 26.1120.50957 (build 30866). Other versions remain untested. Install the official ChatGPT client first and use your own account.
 
-The maintainer has published the local-test build as a public pre-release. It has not passed independent Mac installation, security or artwork-permission review and is not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) exists, but its cask is disabled pending artwork permissions, CDP hardening and independent Mac validation. No working public installation command is offered yet.
+The local-test build is available as an experimental public pre-release, not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) is enabled for macOS 26.5 on ARM64. Install with `brew install --cask shazhudao1412/tap/magi-desktop`, or [download the DMG](https://github.com/shazhudao1412/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg). The asset URL and SHA-256 match GitHub release metadata; independent Mac installation, security and artwork permission reviews remain pending.
 
 The test build is ad-hoc signed and not notarized. macOS may allow per-app approval under System Settings → Privacy & Security after reviewing the source and risks. Never disable Gatekeeper globally.
 
