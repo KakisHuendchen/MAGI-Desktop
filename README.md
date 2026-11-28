@@ -16,15 +16,27 @@ macOS · Apple Silicon · 非官方社区主题
 
 MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，采用克制的红黑配色、直角边框、工业化 HUD 和终端风格设计。它保留原客户端功能，在运行时调整界面，而不是重新制作一个聊天客户端。
 
-## 实际效果展示
+## 实机效果展示
 
-以下三个位置将使用最终版本的真实客户端画面。此前的模拟 GIF 不再作为实际效果展示。
+### 01 / 开屏动画 · V13
 
-| 场景 | 内容 |
-| --- | --- |
-| 01 · 开屏动画 | 完整冷启动录屏：三维旋转、三核心自检、进度条、进入主界面（待录制） |
-| 02 · 新对话 | 首页品牌、MAGI 控制台、导航与输入框（待上传真实截图） |
-| 03 · 已有对话 | 聊天消息、代码块、图表、工具栏和输入框（待上传匿名化真实截图） |
+从 NERV 标识的纵轴旋转，到 MAGI 三核心自检、进度条及进入主界面。
+
+![V13 真实开屏动画](assets/boot.gif)
+
+### 02 / 新对话首页
+
+红黑工业化界面、NERVGPT 标识、MAGI 控制台及重新设计的输入框。
+
+![新对话首页实机截图](assets/home.png)
+
+### 03 / 已有对话
+
+侧栏、对话区域、图表与 MAGI HUD 的主题效果。
+
+![已有对话实机开发截图](assets/conversation.png)
+
+> 开屏与首页来自最终主题的真实录屏。已有对话为较早开发版本的实机截图，所有个人聊天标题、项目名称及对话文字均经过遮挡。演示图不是重新绘制的界面；图表细节经过匿名化处理。
 
 ## 我们做了哪些改造
 
@@ -96,7 +108,7 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ### Showcase
 
-Three authentic captures are planned: the complete cold-start animation, the new-chat home screen, and an existing conversation with themed messages, code and charts. The previous synthetic animation is no longer presented as actual application footage.
+See the three real captures in the Chinese showcase above: the V13 startup animation and new-chat screen from the final theme recording, plus an anonymized screenshot of an earlier conversation-interface development build. Private chat titles, project names and conversation text have been masked. The media files are being prepared for repository upload.
 
 ### What's changed
 
