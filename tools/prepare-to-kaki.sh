@@ -162,7 +162,7 @@ const eggFile=path.join(dir,'theme/pet-easter-egg.js');
 const egg=fs.readFileSync(eggFile,'utf8');
 const oldGate=/if\s*\(\s*getComputedStyle\(sprite\)\.backgroundImage\s*!==originalArt\s*\)return null;/;
 if(!oldGate.test(egg))throw Error('Missing expected tested egg artwork gate');
-fs.writeFileSync(eggFile,egg.replace(oldGate,'/* Follow the active native mascot. */'));
+fs.writeFileSync(eggFile,egg.replace(oldGate,'/* Follow the active native mascot. */').replace('// 更换其他宠物后，不再触发本彩蛋','// Follow the currently selected pet.'));
 const anchor='const eggSource=';
 const at=source.indexOf(anchor);
 if(at<0)throw Error('Missing tested egg connection prefix');
@@ -289,7 +289,7 @@ for i in $(seq 1 90); do
     READY=1
     break
   fi
-  if ! kill -0 "$BOOT" 2>/dev/null; then
+  if [ -n "$BOOT" ] && ! kill -0 "$BOOT" 2>/dev/null; then
     if ! wait "$BOOT"; then BOOT=""; alert; exit 1; fi
     BOOT=""
   fi
@@ -303,9 +303,18 @@ fi
 # The watcher reuses the established signed-process and loopback checks.
 # Retry if the CDP service is not yet fully initialized.
 (
+  CHILD=""
+  stop_child(){
+    if [ -n "$CHILD" ]; then kill "$CHILD" 2>/dev/null || true; wait "$CHILD" 2>/dev/null || true; fi
+    exit 0
+  }
+  trap stop_child TERM INT
   for attempt in 1 2 3 4 5; do
     /usr/bin/curl --noproxy '*' -fsS --max-time 1 http://127.0.0.1:57350/json/list >/dev/null 2>&1 || exit 0
-    "$RES/node/bin/node" "$RUNTIME/engine/pet-watch-v053.mjs" && exit 0
+    "$RES/node/bin/node" "$RUNTIME/engine/pet-watch-v053.mjs" &
+    CHILD=$!
+    if wait "$CHILD"; then exit 0; fi
+    CHILD=""
     sleep 3
   done
 ) >>"$LOGDIR/launch.log" 2>&1 &
