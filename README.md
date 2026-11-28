@@ -10,7 +10,7 @@ macOS · Apple Silicon · 非官方社区主题
 
 </div>
 
-> 当前为开发预览。已生成本机测试 DMG，公开发行版和完整源码尚待整理与验收。
+> 当前为开发预览。维护者已公开发布本机测试 DMG（Pre-release），尚未完成独立 Mac 安装、安全及素材授权验收；不属于正式发行版。
 
 ## 项目介绍
 
@@ -79,9 +79,9 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ## 安装方式
 
-**当前没有通过发布验收的公开安装包，DMG 下载与 Homebrew 安装尚未开放。**
+**本机测试版已公开发布为 Pre-release，但尚未通过正式发行验收。Homebrew 安装仍未启用。**
 
-- [查看发行状态 / Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases)：本机测试版按 Draft + Pre-release 管理，草稿只对有相应仓库权限的人可见，不是公共下载入口。
+- [查看已发布测试版 / Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases/tag/v1.0.0-local-test)：DMG 附件已公开；仅供知悉风险的测试者评估，不是已验收的正式安装包。
 - [Homebrew Tap 与 Cask 草稿](https://github.com/shazhudao1412/homebrew-tap)：独立公开仓库已建立，Cask 保持禁用。下列是未来验收通过后的目标命令，**现在不能安装**：
 
 ```bash
@@ -141,7 +141,7 @@ Visual inspiration: *Neon Genesis Evangelion*. This fan project is not affiliate
 
 Recorded local test target: macOS 26.5, Apple Silicon ARM64, ChatGPT Desktop 26.1120.50957 (build 30866). Other versions remain untested. Install the official ChatGPT client first and use your own account.
 
-The public installer is not available yet. The local-test release is managed as an unpublished Draft + Pre-release, visible only to authorized repository users. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) exists, but its cask is disabled pending artwork permissions, CDP hardening and independent Mac validation. No working public installation command is offered yet.
+The maintainer has published the local-test build as a public pre-release. It has not passed independent Mac installation, security or artwork-permission review and is not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) exists, but its cask is disabled pending artwork permissions, CDP hardening and independent Mac validation. No working public installation command is offered yet.
 
 The test build is ad-hoc signed and not notarized. macOS may allow per-app approval under System Settings → Privacy & Security after reviewing the source and risks. Never disable Gatekeeper globally.
 
