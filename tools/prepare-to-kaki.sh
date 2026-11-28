@@ -4,7 +4,7 @@ set -euo pipefail
 MODE="${1:-prepare}"
 REPO="shazhudao1412/MAGI-Desktop"
 TAP="shazhudao1412/homebrew-tap"
-TAG="to-kaki-v0.5.3"
+TAG="to-kaki-v0.5.4"
 NAME="to kaki"
 
 die(){ echo "ERROR: $*" >&2; exit 1; }
@@ -26,7 +26,7 @@ if [ "$MODE" = publish ]; then
   [ "$(shasum -a 256 "$TMP/to-kaki.dmg" | awk '{print $1}')" = "$SHA" ] || die "Published asset differs from the local build; not modifying tap."
   cat > "$TMP/to-kaki.rb" <<EOF
 cask "to-kaki" do
-  version "0.5.3"
+  version "0.5.4"
   sha256 "$SHA"
   url "https://github.com/$REPO/releases/download/$TAG/to-kaki.dmg"
   name "to kaki"
@@ -156,6 +156,13 @@ import path from 'node:path';
 const dir=process.argv[2];
 const file=path.join(dir,'engine/pet-easter-egg.mjs');
 const source=fs.readFileSync(file,'utf8');
+// The mascot may change after the overlay appears; do not bind the click
+// handler to the animation asset that happened to be active at startup.
+const eggFile=path.join(dir,'theme/pet-easter-egg.js');
+const egg=fs.readFileSync(eggFile,'utf8');
+const oldGate=/if\s*\(\s*getComputedStyle\(sprite\)\.backgroundImage\s*!==originalArt\s*\)return null;/;
+if(!oldGate.test(egg))throw Error('Missing expected tested egg artwork gate');
+fs.writeFileSync(eggFile,egg.replace(oldGate,'/* Follow the active native mascot. */'));
 const anchor='const eggSource=';
 const at=source.indexOf(anchor);
 if(at<0)throw Error('Missing tested egg connection prefix');
@@ -163,6 +170,8 @@ const loop=String.raw`
 const eggSource=await fs.readFile(path.join(root,'theme/pet-easter-egg.js'),'utf8');
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 let lastMessage='';
+let lastScan='';
+console.log('PET_WATCH_STARTED');
 while(true){
   try{
     if(listener()!==pid)break;
@@ -180,6 +189,8 @@ while(true){
         if(info?.origin==='app://-'&&info.compact&&info.sprite&&!info.main)matches.push({url:u.href,installed:info.installed});
       }catch{}finally{c?.close()}
     }
+    const scan=JSON.stringify({matches:matches.length,installed:matches.length===1&&!!matches[0].installed});
+    if(scan!==lastScan){console.log('PET_WATCH_SCAN',scan);lastScan=scan;}
     if(matches.length===1&&!matches[0].installed){
       if(listener()!==pid)break;
       const c=await connect(matches[0].url);
@@ -226,8 +237,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>to kaki</string>
 <key>CFBundleDisplayName</key><string>to kaki</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.5.3</string>
-<key>CFBundleVersion</key><string>53</string>
+<key>CFBundleShortVersionString</key><string>0.5.4</string>
+<key>CFBundleVersion</key><string>54</string>
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
@@ -243,8 +254,10 @@ export PATH="$RES/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # Writable, isolated per-launch copy; signed app bundle stays read-only.
 RUNTIME="$(mktemp -d "$SUPPORT/runtime.XXXXXXXX")"
 WATCH=""
+BOOT=""
 cleanup(){
   if [ -n "$WATCH" ]; then kill "$WATCH" 2>/dev/null || true; wait "$WATCH" 2>/dev/null || true; fi
+  if [ -n "$BOOT" ]; then kill "$BOOT" 2>/dev/null || true; wait "$BOOT" 2>/dev/null || true; fi
   rm -rf "$RUNTIME"
 }
 trap cleanup EXIT
@@ -258,16 +271,51 @@ mkdir -p "$PET_HOME"
 if mkdir "$PET_HOME/purin-desktop" 2>/dev/null; then
   cp "$RUNTIME/pet/purin-desktop/pet.json" "$RUNTIME/pet/purin-desktop/spritesheet.webp" "$PET_HOME/purin-desktop/"
 fi
-if ! /bin/bash "$RUNTIME/launch.command" >>"$LOGDIR/launch.log" 2>&1; then
+alert(){
   /usr/bin/osascript -e 'display alert "to kaki" message "请先完全退出 ChatGPT，再重新打开 to kaki。详细信息见 Library/Logs/to kaki/launch.log。"'
+}
+if /usr/bin/pgrep -x ChatGPT >/dev/null 2>&1 || /usr/sbin/lsof -nP -iTCP:57350 -sTCP:LISTEN >/dev/null 2>&1; then
+  alert
   exit 1
 fi
-# The boot runner returns after applying the theme. Keep the low-frequency
-# watcher alive only while this verified ChatGPT process is running.
 export PURIN_ROOT="$RUNTIME"
-"$RES/node/bin/node" "$RUNTIME/engine/pet-watch-v053.mjs" >>"$LOGDIR/launch.log" 2>&1 &
+# The existing boot launcher may stay alive. Start the pet watcher independently.
+echo "TO_KAKI_V054_LAUNCH $(date)" >>"$LOGDIR/launch.log"
+/bin/bash "$RUNTIME/launch.command" >>"$LOGDIR/launch.log" 2>&1 &
+BOOT=$!
+READY=0
+for i in $(seq 1 90); do
+  if /usr/bin/curl --noproxy '*' -fsS --max-time 1 http://127.0.0.1:57350/json/list >/dev/null 2>&1; then
+    READY=1
+    break
+  fi
+  if ! kill -0 "$BOOT" 2>/dev/null; then
+    if ! wait "$BOOT"; then BOOT=""; alert; exit 1; fi
+    BOOT=""
+  fi
+  sleep 1
+done
+if [ "$READY" -ne 1 ]; then
+  echo "PET_WATCH_PORT_TIMEOUT" >>"$LOGDIR/launch.log"
+  alert
+  exit 1
+fi
+# The watcher reuses the established signed-process and loopback checks.
+# Retry if the CDP service is not yet fully initialized.
+(
+  for attempt in 1 2 3 4 5; do
+    /usr/bin/curl --noproxy '*' -fsS --max-time 1 http://127.0.0.1:57350/json/list >/dev/null 2>&1 || exit 0
+    "$RES/node/bin/node" "$RUNTIME/engine/pet-watch-v053.mjs" && exit 0
+    sleep 3
+  done
+) >>"$LOGDIR/launch.log" 2>&1 &
 WATCH=$!
+if [ -n "$BOOT" ]; then
+  if ! wait "$BOOT"; then BOOT=""; alert; exit 1; fi
+  BOOT=""
+fi
 wait "$WATCH" || true
+WATCH=""
 LAUNCH
 chmod +x "$APP/Contents/MacOS/to-kaki-launch"
 plutil -lint "$APP/Contents/Info.plist"
@@ -275,7 +323,7 @@ codesign --force --sign - "$RES/node/bin/node"
 codesign --force --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 ln -s /Applications "$STAGE/dmg/Applications"
-hdiutil create -volname "$NAME" -srcfolder "$STAGE/dmg" -format UDZO "$STAGE/to-kaki.dmg"
+hdiutil create -size 1g -volname "$NAME" -srcfolder "$STAGE/dmg" -format UDZO "$STAGE/to-kaki.dmg"
 hdiutil verify "$STAGE/to-kaki.dmg"
 if [ -e "$OUT/to-kaki.dmg" ]; then
   mv "$OUT/to-kaki.dmg" "$OUT/to-kaki.dmg.backup-$(date +%Y%m%d-%H%M%S)"
