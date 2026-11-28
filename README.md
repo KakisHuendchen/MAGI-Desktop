@@ -79,14 +79,25 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ## 安装方式
 
-公开安装包尚未发布。获授权的私有测试者可在维护者上传测试附件后从 [Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases) 获取对应版本。
+**当前没有通过发布验收的公开安装包，DMG 下载与 Homebrew 安装尚未开放。**
 
-1. 下载 ARM64 DMG，核对配套 SHA-256 校验值。
-2. 打开 DMG，将 MAGI Desktop.app 拖入 Applications。
-3. 双击 MAGI Desktop.app 启动。无需终端、Homebrew 或单独安装 Node.js。
-4. 当前社区测试构建采用 ad-hoc 签名，未经过 Apple 公证。如果 macOS 拦截，请先核对来源和风险；系统允许时，可在「系统设置 → 隐私与安全性」对该应用单独选择「仍要打开」。不要全局关闭 Gatekeeper。受管理设备可能不允许此操作。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+- [查看发行状态 / Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases)：本机测试版按 Draft + Pre-release 管理，草稿只对有相应仓库权限的人可见，不是公共下载入口。
+- [Homebrew Tap 与 Cask 草稿](https://github.com/shazhudao1412/homebrew-tap)：独立公开仓库已建立，Cask 保持禁用。下列是未来验收通过后的目标命令，**现在不能安装**：
 
-当前本机测试 DMG 的 SHA-256 见 [校验文件](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)。重新构建后须更新校验值。
+```bash
+brew install --cask shazhudao1412/tap/magi-desktop
+```
+
+公开版本必须先解决 NERV 素材再分发授权（或移除未经授权素材）、完成本地 CDP 安全加固及独立 Mac 安装验收。届时 Cask 将使用最终已发布 DMG 的精确 URL 和重新核验的 SHA-256，之后才解除禁用。
+
+未来开放后的安装步骤：
+
+1. 先安装官方 ChatGPT 桌面客户端，使用自己的账号登录。当前仅记录了 ARM64、macOS 26.5、ChatGPT 26.1120.50957（Build 30866）的本机测试，不承诺其他版本兼容性。
+2. 下载经过验收的 ARM64 DMG，并核对配套 SHA-256。
+3. 打开 DMG，将 MAGI Desktop.app 拖入 Applications；保存工作并完全退出 ChatGPT，再打开 MAGI Desktop。
+4. 当前测试构建采用 ad-hoc 签名，未经过 Apple 公证。Homebrew 不会消除这一限制。若系统拦截，先核对来源和风险；系统允许时可在「系统设置 → 隐私与安全性」对该应用单独选择「仍要打开」。无需且不应全局关闭 Gatekeeper，也不要全局移除隔离属性。受管理设备可能不允许此操作。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
+当前本机测试 DMG 的 SHA-256 见[校验文件](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)。此校验只证明文件一致，不代表素材授权、安全或跨设备验收通过；重新构建后必须更新校验值。
 
 ## 恢复原版与卸载
 
@@ -130,7 +141,7 @@ Visual inspiration: *Neon Genesis Evangelion*. This fan project is not affiliate
 
 Recorded local test target: macOS 26.5, Apple Silicon ARM64, ChatGPT Desktop 26.1120.50957 (build 30866). Other versions remain untested. Install the official ChatGPT client first and use your own account.
 
-The public installer is not available yet. Authorized private testers can download the corresponding DMG once attached to [Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases), verify its checksum, drag MAGI Desktop.app into Applications and launch it. No Terminal, Homebrew or separate Node.js installation is required.
+The public installer is not available yet. The local-test release is managed as an unpublished Draft + Pre-release, visible only to authorized repository users. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) exists, but its cask is disabled pending artwork permissions, CDP hardening and independent Mac validation. No working public installation command is offered yet.
 
 The test build is ad-hoc signed and not notarized. macOS may allow per-app approval under System Settings → Privacy & Security after reviewing the source and risks. Never disable Gatekeeper globally.
 
