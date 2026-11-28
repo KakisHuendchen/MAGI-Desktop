@@ -4,7 +4,7 @@ set -euo pipefail
 MODE="${1:-prepare}"
 REPO="shazhudao1412/MAGI-Desktop"
 TAP="shazhudao1412/homebrew-tap"
-TAG="to-kaki-v0.5.2"
+TAG="to-kaki-v0.5.3"
 NAME="to kaki"
 
 die(){ echo "ERROR: $*" >&2; exit 1; }
@@ -26,7 +26,7 @@ if [ "$MODE" = publish ]; then
   [ "$(shasum -a 256 "$TMP/to-kaki.dmg" | awk '{print $1}')" = "$SHA" ] || die "Published asset differs from the local build; not modifying tap."
   cat > "$TMP/to-kaki.rb" <<EOF
 cask "to-kaki" do
-  version "0.5.2"
+  version "0.5.3"
   sha256 "$SHA"
   url "https://github.com/$REPO/releases/download/$TAG/to-kaki.dmg"
   name "to kaki"
@@ -121,6 +121,14 @@ for(const [p,tmp] of staged){
 console.log('PURIN_PERF_052_READY',staged.length);
 JS
 
+echo "===== Prepare pet and local easter egg ====="
+[ -f theme/pet-easter-egg.js ] && [ -f engine/pet-easter-egg.mjs ] || die "Missing tested local easter egg module."
+PET_SRC="${CODEX_HOME:-$HOME/.codex}/pets/purin-desktop"
+[ -f "$PET_SRC/pet.json" ] && [ -f "$PET_SRC/spritesheet.webp" ] || die "Installed purin-desktop pet files not found."
+"$NODE" -e 'const p=require(process.argv[1]);if(p.id!=="purin-desktop"||p.spritesheetPath!=="spritesheet.webp")process.exit(1)' "$PET_SRC/pet.json"
+"$NODE" --check theme/pet-easter-egg.js
+"$NODE" --check engine/pet-easter-egg.mjs
+
 echo "===== Build to kaki.app ====="
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
@@ -128,7 +136,7 @@ APP="$STAGE/dmg/$NAME.app"
 RES="$APP/Contents/Resources"
 PAY="$RES/payload"
 mkdir -p "$APP/Contents/MacOS" "$PAY/engine" "$PAY/theme" "$PAY/assets/private" "$RES/node/bin"
-for f in engine/boot-v050.mjs engine/startup-theme-v050.mjs engine/hot-reload.mjs engine/theme.js; do
+for f in engine/boot-v050.mjs engine/startup-theme-v050.mjs engine/hot-reload.mjs engine/theme.js engine/pet-easter-egg.mjs; do
   if [ -f "$f" ]; then cp "$f" "$PAY/engine/"; fi
 done
 for f in theme/*.js theme/*.css; do
@@ -139,6 +147,57 @@ for f in purin.png friend1.gif friend2.gif friend3.gif friend4.gif; do
   [ -f "assets/private/$f" ] || die "Missing required art: $f"
   cp "assets/private/$f" "$PAY/assets/private/"
 done
+mkdir -p "$PAY/pet/purin-desktop"
+cp "$PET_SRC/pet.json" "$PET_SRC/spritesheet.webp" "$PAY/pet/purin-desktop/"
+# Use the tested local egg source, never publish its message in the build script.
+"$NODE" --input-type=module - "$PAY" <<'EGG'
+import fs from 'node:fs';
+import path from 'node:path';
+const dir=process.argv[2];
+const file=path.join(dir,'engine/pet-easter-egg.mjs');
+const source=fs.readFileSync(file,'utf8');
+const anchor='const eggSource=';
+const at=source.indexOf(anchor);
+if(at<0)throw Error('Missing tested egg connection prefix');
+const loop=String.raw`
+const eggSource=await fs.readFile(path.join(root,'theme/pet-easter-egg.js'),'utf8');
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+let lastMessage='';
+while(true){
+  try{
+    if(listener()!==pid)break;
+    const targets=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(3000)}).then(r=>r.json());
+    const matches=[];
+    for(const t of targets){
+      if(t.type!=='page')continue;
+      let u;try{u=new URL(t.webSocketDebuggerUrl)}catch{continue}
+      if(u.protocol!=='ws:'||u.hostname!=='127.0.0.1'||u.port!==String(port)||!u.pathname.startsWith('/devtools/page/'))continue;
+      if(listener()!==pid)throw Error('Client changed');
+      let c;
+      try{
+        c=await connect(u.href);
+        const info=await ev(c,'({origin:location.origin,compact:document.documentElement.classList.contains("compact-window"),sprite:!!document.querySelector("[data-testid=avatar-mascot-button] .codex-avatar-root"),main:!!document.querySelector("aside.app-shell-left-panel"),installed:!!window.__purinPetEgg})');
+        if(info?.origin==='app://-'&&info.compact&&info.sprite&&!info.main)matches.push({url:u.href,installed:info.installed});
+      }catch{}finally{c?.close()}
+    }
+    if(matches.length===1&&!matches[0].installed){
+      if(listener()!==pid)break;
+      const c=await connect(matches[0].url);
+      try{
+        const result=await ev(c,'('+eggSource+')()');
+        if(result?.installed)console.log('PURIN_PET_EGG_READY');
+      }finally{c.close()}
+    }
+  }catch(e){
+    try{if(listener()!==pid)break}catch{break}
+    const msg=String(e.message||e);
+    if(msg!==lastMessage){console.log('PET_WATCH_RETRY',msg);lastMessage=msg;}
+  }
+  await pause(5000);
+}
+`;
+fs.writeFileSync(path.join(dir,'engine/pet-watch-v053.mjs'),source.slice(0,at)+loop);
+EGG
 cp "启动布丁狗V05.command" "$PAY/launch.command"
 chmod +x "$PAY/launch.command"
 # Do not include logs, backups, user preferences, local pet, account files or browser data.
@@ -167,8 +226,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>to kaki</string>
 <key>CFBundleDisplayName</key><string>to kaki</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.5.2</string>
-<key>CFBundleVersion</key><string>52</string>
+<key>CFBundleShortVersionString</key><string>0.5.3</string>
+<key>CFBundleVersion</key><string>53</string>
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
@@ -183,13 +242,32 @@ mkdir -p "$SUPPORT" "$LOGDIR"
 export PATH="$RES/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # Writable, isolated per-launch copy; signed app bundle stays read-only.
 RUNTIME="$(mktemp -d "$SUPPORT/runtime.XXXXXXXX")"
-trap 'rm -rf "$RUNTIME"' EXIT
+WATCH=""
+cleanup(){
+  if [ -n "$WATCH" ]; then kill "$WATCH" 2>/dev/null || true; wait "$WATCH" 2>/dev/null || true; fi
+  rm -rf "$RUNTIME"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 ditto "$RES/payload" "$RUNTIME"
 mkdir -p "$RUNTIME/diagnostics"
+# Install the bundled pet only if no existing entry uses this ID.
+PET_HOME="${CODEX_HOME:-$HOME/.codex}/pets"
+mkdir -p "$PET_HOME"
+if mkdir "$PET_HOME/purin-desktop" 2>/dev/null; then
+  cp "$RUNTIME/pet/purin-desktop/pet.json" "$RUNTIME/pet/purin-desktop/spritesheet.webp" "$PET_HOME/purin-desktop/"
+fi
 if ! /bin/bash "$RUNTIME/launch.command" >>"$LOGDIR/launch.log" 2>&1; then
   /usr/bin/osascript -e 'display alert "to kaki" message "请先完全退出 ChatGPT，再重新打开 to kaki。详细信息见 Library/Logs/to kaki/launch.log。"'
   exit 1
 fi
+# The boot runner returns after applying the theme. Keep the low-frequency
+# watcher alive only while this verified ChatGPT process is running.
+export PURIN_ROOT="$RUNTIME"
+"$RES/node/bin/node" "$RUNTIME/engine/pet-watch-v053.mjs" >>"$LOGDIR/launch.log" 2>&1 &
+WATCH=$!
+wait "$WATCH" || true
 LAUNCH
 chmod +x "$APP/Contents/MacOS/to-kaki-launch"
 plutil -lint "$APP/Contents/Info.plist"
