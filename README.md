@@ -79,7 +79,7 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ## 安装方式
 
-**当前已开放实验性测试版安装渠道，不属于已完成正式验收的发行版。** 仅限 Apple Silicon ARM64、macOS 26.5（26.5.0）；请先安装官方 ChatGPT 并登录自己的账号。记录的客户端版本为 26.1120.50957（Build 30866）。
+**当前已开放实验性测试版安装渠道，不属于已完成正式验收的发行版。** 仅限 Apple Silicon ARM64；macOS 26.5（26.5.0）为本机测试环境，26.6.2 已开放实验性安装测试，尚未验证运行兼容性；请先安装官方 ChatGPT 并登录自己的账号。记录的客户端版本为 26.1120.50957（Build 30866）。
 
 ### 方式一：Homebrew
 
@@ -149,7 +149,7 @@ Visual inspiration: *Neon Genesis Evangelion*. This fan project is not affiliate
 
 Recorded local test target: macOS 26.5, Apple Silicon ARM64, ChatGPT Desktop 26.1120.50957 (build 30866). Other versions remain untested. Install the official ChatGPT client first and use your own account.
 
-The local-test build is available as an experimental public pre-release, not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) is enabled for macOS 26.5 on ARM64. Install with `brew install --cask shazhudao1412/tap/magi-desktop`, or [download the DMG](https://github.com/shazhudao1412/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg). The asset URL and SHA-256 match GitHub release metadata; independent Mac installation, security and artwork permission reviews remain pending.
+The local-test build is available as an experimental public pre-release, not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) is enabled for macOS 26.5 and 26.6.2 on ARM64. macOS 26.6.2 is allowed for experimental testing only; runtime compatibility remains unverified. Install with `brew install --cask shazhudao1412/tap/magi-desktop`, or [download the DMG](https://github.com/shazhudao1412/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg). The asset URL and SHA-256 match GitHub release metadata; independent Mac installation, security and artwork permission reviews remain pending.
 
 The test build is ad-hoc signed and not notarized. macOS may allow per-app approval under System Settings → Privacy & Security after reviewing the source and risks. Never disable Gatekeeper globally.
 
