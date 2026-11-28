@@ -2,95 +2,130 @@
 
 # MAGI Desktop
 
-**An industrial red-and-black desktop theme inspired by the MAGI system.**
+**让 ChatGPT 桌面端拥有 EVA-02 / MAGI 风格的红黑工业化界面。**
 
-macOS · Apple Silicon · Independent community project
+macOS · Apple Silicon · 非官方社区主题
 
-![MAGI Desktop animated design preview](assets/magi-preview.gif)
-
-*Compact animated design preview: startup sequence, home screen and chat workspace. This is a reconstruction with placeholder artwork and sample data, not a screen recording of the released application.*
-
-[简体中文](#简体中文) · [Compatibility](#compatibility) · [Credits](#credits)
+[简体中文](#项目介绍) · [English](#english) · [下载 / Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases)
 
 </div>
 
-> **Development preview.** A private local test DMG has been built and statically checked; no public installer has been approved for distribution. The reviewed source and public DMG are pending. Do not treat this documentation preview as an available download.
+> 当前为开发预览。已生成本机测试 DMG，公开发行版和完整源码尚待整理与验收。
 
-## Features
+## 项目介绍
 
-- Cinematic 3D startup with continuous Y-axis rotation and a ten-second MAGI boot sequence.
-- Industrial red-and-black interface, square controls and themed sidebars.
-- Triple-core status animation, diagnostic-style HUD and segmented progress bar.
-- The startup overlay waits for the theme readiness signal before revealing the client under normal conditions; timeout and failure paths must be tested.
-- Independent macOS launcher, bundled JavaScript runtime and reversible runtime theming. No official application bundle is included or intentionally modified.
+MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，采用克制的红黑配色、直角边框、工业化 HUD 和终端风格设计。它保留原客户端功能，在运行时调整界面，而不是重新制作一个聊天客户端。
 
-## Compatibility
+## 实际效果展示
 
-| Component | Local test build |
+以下三个位置将使用最终版本的真实客户端画面。此前的模拟 GIF 不再作为实际效果展示。
+
+| 场景 | 内容 |
+| --- | --- |
+| 01 · 开屏动画 | 完整冷启动录屏：三维旋转、三核心自检、进度条、进入主界面（待录制） |
+| 02 · 新对话 | 首页品牌、MAGI 控制台、导航与输入框（待上传真实截图） |
+| 03 · 已有对话 | 聊天消息、代码块、图表、工具栏和输入框（待上传匿名化真实截图） |
+
+## 我们做了哪些改造
+
+| 模块 | 改造内容 |
+| --- | --- |
+| 开屏动画 | 约 10 秒的独立 V13 动画；纵轴三维旋转、缩放、扫描线、分段进度条和自检风格 HUD |
+| MAGI 三核心 | MELCHIOR、BALTHASAR、CASPER 依次点亮；动画等待主题就绪后过渡，自检文字为视觉演出，并非系统安全检测 |
+| 新对话首页 | NERV 风格标识、MAGI 控制台、自定义欢迎界面及统一布局 |
+| 整体视觉 | 红黑工业化配色、直角控件、边框、间距及悬停效果 |
+| 侧边栏与顶栏 | 项目导航、聊天记录、模式切换、按钮和选中状态重新适配 |
+| 已有对话 | 用户消息气泡、回答区域、代码块、卡片、图表及底部输入区域的样式调整 |
+| 启动器 | 原生 macOS 应用、内置 Node.js，DMG 拖拽安装设计，不依赖预装 Homebrew 或 Node.js |
+| 恢复原版 | 运行时换肤，不有意改写官方 App 安装包；退出后正常启动官方客户端即可恢复 |
+
+## 技术基础与特别感谢
+
+本项目的技术探索参考了以下开源项目。感谢作者们分享桌面客户端换肤的实现思路，让我们能够在已有探索基础上完成自己的主题。
+
+- [frankxxxxue / Codex_Skin](https://github.com/frankxxxxue/Codex_Skin)
+- [charmber / codex-skin](https://github.com/charmber/codex-skin)
+- [Finderchangchang / codex-autoskin](https://github.com/Finderchangchang/codex-autoskin)
+
+现有测试包采用本项目的 JavaScript 主题应用脚本及启动动画脚本（`apply-theme.mjs`、`boot-v13.mjs`），通过本地 Chromium DevTools Protocol（CDP）连接客户端渲染环境。运行环境为 [Node.js](https://github.com/nodejs/node)，感谢 Node.js 社区及 Chromium DevTools 团队。
+
+目前可以确认上述三个换肤项目是技术参考，尚未从最终源码确认是否直接复用了其中某个项目的引擎或具体代码。正式开源时将按实际复用情况补全作者、上游项目、版本及许可证，避免错误归属。详见 [第三方声明](THIRD-PARTY-NOTICES.md)。
+
+视觉设计致敬《新世纪福音战士》及其创作团队。本项目并非 OpenAI、khara 或其他权利人的官方产品，也不代表其认可或授权。
+
+## 兼容性
+
+| 项目 | 当前测试构建 |
 | --- | --- |
 | macOS | 26.5 |
-| Architecture | Apple Silicon (ARM64) |
-| ChatGPT Desktop | 26.1120.50957 (build 30866) |
-| Boot sequence | V13 |
-| Public release | Pending |
+| CPU | Apple Silicon（ARM64） |
+| ChatGPT Desktop | 26.1120.50957（Build 30866） |
+| 启动动画 | V13 |
+| Intel Mac / Windows / 其他客户端版本 | 尚未验证 |
 
-These are the recorded build/test targets, not a guarantee of compatibility with other versions. The official ChatGPT app must already be installed in Applications. Users sign in with their own account.
+请先安装官方 ChatGPT，并使用自己的账号登录。其他版本的兼容性不作保证。
 
-## Installation (private test / planned public release)
+## 安装方式
 
-For authorized private testers, use the matching local-test DMG once the maintainer has attached it to a private release. The public release is not available yet. [Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases).
+公开安装包尚未发布。获授权的私有测试者可在维护者上传测试附件后从 [Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases) 获取对应版本。
 
-Expected SHA-256 for the existing local test DMG (not a future rebuilt binary):
+1. 下载 ARM64 DMG，核对配套 SHA-256 校验值。
+2. 打开 DMG，将 MAGI Desktop.app 拖入 Applications。
+3. 双击 MAGI Desktop.app 启动。无需终端、Homebrew 或单独安装 Node.js。
+4. 当前社区测试构建采用 ad-hoc 签名，未经过 Apple 公证。如果 macOS 拦截，请先核对来源和风险；系统允许时，可在「系统设置 → 隐私与安全性」对该应用单独选择「仍要打开」。不要全局关闭 Gatekeeper。受管理设备可能不允许此操作。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
-```text
-fd52c930c1de40687d07a0fb025369362c995bb7210bd2681c90f0b6118baff0
-```
+当前本机测试 DMG 的 SHA-256 见 [校验文件](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)。重新构建后须更新校验值。
 
-Installation steps:
+## 恢复原版与卸载
 
-1. Download the ARM64 DMG and its matching checksum.
-2. Open the DMG and drag MAGI Desktop.app to Applications.
-3. Launch MAGI Desktop. No Terminal, Homebrew or separately installed Node.js is required.
-4. If the developer cannot be verified, review the source, checksum and risks first. On an eligible Mac, macOS may allow approval for this specific app through **System Settings → Privacy & Security → Open Anyway**. Do not disable Gatekeeper globally. Managed Macs may block this exception. [Apple guidance](https://support.apple.com/en-us/102445).
+保存工作并彻底退出 ChatGPT（Command + Q），再正常打开官方 ChatGPT。测试启动器也提供按住 Option 打开以选择原版的方式。卸载时将 MAGI Desktop.app 移入废纸篓；可自行检查其应用支持目录。不要删除官方 ChatGPT 的数据目录。
 
-The planned community build uses local ad-hoc signing and is not notarized. This does not constitute a security endorsement. Cross-device installation has not yet been verified.
+## 安全、隐私与发布说明
 
-## Restore or uninstall
+主题通过本地 CDP 调试接口工作。即使接口仅监听回环地址，也不等于经过身份验证；其他本机程序可能访问调试接口。请勿向其他设备暴露该端口，不用时退出客户端。端口身份校验、超时及退出恢复仍需完成发布验收。
 
-Save your work, quit ChatGPT completely, then launch the official ChatGPT app normally. The current launcher also offers an original mode when opened with Option held down. To uninstall, quit ChatGPT and remove MAGI Desktop.app. Optional generated files are stored under `~/Library/Application Support/MAGI Desktop`; review them before deleting. Never delete the official ChatGPT data folder.
+诊断日志可能包含隐私内容，不要上传个人账号、聊天记录、日志或本机路径。演示将使用专门创建的测试对话。
 
-## Security and privacy
-
-The existing prototype uses the local Chromium DevTools Protocol (CDP). A loopback listener is not authenticated merely because it binds to localhost; other local software may be able to access the renderer while the debugging interface is enabled. Process identity, port ownership, target selection, timeout and cleanup require release verification. Never expose the interface to other devices. Quit the client when not in use to close its debugging listener.
-
-Diagnostics are local and may contain private information. Do not upload logs, account data, personal chat screenshots or developer-specific paths. The current release kit contains synthetic demo content only. No account credentials or official client binary are included in this kit.
-
-## Credits
-
-Thanks to these projects for prior technical exploration and inspiration:
-
-- [frankxxxxue/Codex_Skin](https://github.com/frankxxxxue/Codex_Skin)
-- [charmber/codex-skin](https://github.com/charmber/codex-skin)
-- [Finderchangchang/codex-autoskin](https://github.com/Finderchangchang/codex-autoskin)
-
-The existing test installer bundles [Node.js](https://github.com/nodejs/node) and its license. See [Third-party notices](THIRD-PARTY-NOTICES.md). Reference projects are not claimed as runtime dependencies; exact reused-code attribution must be completed from the final source audit.
-
-Visual inspiration: *Neon Genesis Evangelion*, including the MAGI and EVA-02 design language. This independent fan project is not affiliated with OpenAI, khara, or other rights holders. Original third-party logos are not included in this documentation kit. Rights to use or redistribute them are not granted by this project. See [khara's fan creation guidelines](https://www.khara.co.jp/guideline-en/), [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) and [brand guidelines](https://openai.com/brand/). Public source and binaries remain subject to authorization and applicable terms. An open-source license does not override them.
-
-## License and release status
-
-A license for project-owned code will be added after source ownership and third-party obligations are reviewed. See the [release checklist](RELEASE-CHECKLIST.md). This documentation kit does not contain a public installer or the full engine source.
+正式发布前须核对素材再分发权、上游代码许可证及适用条款，并进行独立 Mac 安装测试。本项目自有代码的许可证待审查后补充。详见 [发行检查清单](RELEASE-CHECKLIST.md)、[khara 创作指南](https://www.khara.co.jp/guideline-en/)、[OpenAI 使用条款](https://openai.com/policies/terms-of-use/)。
 
 ---
 
-## 简体中文
+## English
 
-MAGI Desktop 是一款独立的 macOS 桌面主题原型，采用 EVA 启发的红黑工业化设计。支持三维纵轴启动动画、10 秒启动序列、MAGI 三核心、自检 HUD、侧栏和聊天界面换肤。
+**MAGI Desktop** is an independent, EVA-02-inspired runtime theme and launcher for ChatGPT Desktop on macOS, with a restrained red-and-black industrial interface.
 
-**当前为开发预览，公开安装包尚未发布。** 上面的 GIF 是以现有设计为参考重新绘制的演示，使用原创占位图形和虚构内容，不是实际录屏。
+### Showcase
 
-预计公开版安装方式：在 Releases 下载 ARM64 DMG → 拖入 Applications → 双击运行。需要先安装官方 ChatGPT；不需要预装 Node.js 或 Homebrew，也不需要终端。未经公证的社区版本首次运行时可能需要在「系统设置 → 隐私与安全性」中单独批准。不要关闭系统安全功能。
+Three authentic captures are planned: the complete cold-start animation, the new-chat home screen, and an existing conversation with themed messages, code and charts. The previous synthetic animation is no longer presented as actual application footage.
 
-当前测试构建对应 macOS 26.5、Apple Silicon、ChatGPT Desktop 26.1120.50957（30866）。其它版本尚未验证。恢复原版请先完全退出客户端，再正常打开官方 ChatGPT。
+### What's changed
 
-本项目不属于 OpenAI 或 Khara 官方产品；第三方素材及客户端使用条款仍需核实。公开安装包须通过安全加固和独立 Mac 验收后再发布。
+- V13 cinematic boot sequence with approximately ten seconds of animation, Y-axis rotation, scaling, scanning and segmented progress.
+- Three MAGI cores (MELCHIOR, BALTHASAR, CASPER), decorative diagnostic HUD and theme-readiness transition.
+- Redesigned new-chat home, logo, welcome area and MAGI console.
+- Red-and-black colors, square controls, themed navigation, top bar, message bubbles, code blocks, cards, charts and composer.
+- Standalone macOS launcher, bundled Node.js, drag-and-drop DMG design and reversible runtime theming. The official application bundle is not intentionally modified.
+
+### Technical foundation and credits
+
+Special thanks to [frankxxxxue/Codex_Skin](https://github.com/frankxxxxue/Codex_Skin), [charmber/codex-skin](https://github.com/charmber/codex-skin), and [Finderchangchang/codex-autoskin](https://github.com/Finderchangchang/codex-autoskin) for sharing their theming approaches.
+
+The test build uses project-local JavaScript scripts (`apply-theme.mjs`, `boot-v13.mjs`) and the local Chromium DevTools Protocol, with bundled [Node.js](https://github.com/nodejs/node). Direct reuse of any reference project's engine has not yet been established; accurate upstream attribution, revisions and license notices will be completed after a source audit. See [Third-party notices](THIRD-PARTY-NOTICES.md).
+
+Visual inspiration: *Neon Genesis Evangelion*. This fan project is not affiliated with or endorsed by OpenAI, khara or other rights holders.
+
+### Compatibility and installation
+
+Recorded local test target: macOS 26.5, Apple Silicon ARM64, ChatGPT Desktop 26.1120.50957 (build 30866). Other versions remain untested. Install the official ChatGPT client first and use your own account.
+
+The public installer is not available yet. Authorized private testers can download the corresponding DMG once attached to [Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases), verify its checksum, drag MAGI Desktop.app into Applications and launch it. No Terminal, Homebrew or separate Node.js installation is required.
+
+The test build is ad-hoc signed and not notarized. macOS may allow per-app approval under System Settings → Privacy & Security after reviewing the source and risks. Never disable Gatekeeper globally.
+
+To restore the original appearance, quit ChatGPT completely and open the official application normally. Remove MAGI Desktop.app to uninstall.
+
+### Security and release status
+
+Local CDP is not authenticated merely by binding to loopback. Other local software may access the renderer while the debugging interface is enabled. Never expose the interface to other devices. Quit the client when not in use. Process validation, cleanup and cross-device installation still require testing.
+
+Do not upload private chat records, credentials, local logs or personal paths. Source licensing, third-party artwork permissions and applicable client terms remain subject to review before public distribution. See [Release checklist](RELEASE-CHECKLIST.md).
