@@ -37,6 +37,14 @@ macOS · Apple Silicon · 非官方社区主题
 
 MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，采用克制的红黑配色、直角边框、工业化 HUD 和终端风格设计。它保留原客户端功能，在运行时调整界面，而不是重新制作一个聊天客户端。
 
+## Alpha 2.3 · 新版实机界面
+
+<!-- MAGI_ALPHA23_SCREENSHOT -->
+
+**设置入口 / SETTINGS ACCESS：** 右侧绿色「電力充足」作战状态仪表同时也是设置按钮。单击即可打开原生 MAGI Settings 面板，调整 17 项模块开关；保存后完全退出 ChatGPT 并重新启动，使配置生效。仪表不可见时，使用侧栏的备用设置入口。
+
+**Click 「電力充足」 (POWER / STANDBY) to open MAGI Settings.** The operation display doubles as a settings button. Save the module configuration and fully restart ChatGPT to apply changes.
+
 ## 实机效果展示（此前测试版）
 
 ### 01 / 开屏动画 · V13
