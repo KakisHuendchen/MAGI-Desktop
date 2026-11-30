@@ -12,73 +12,86 @@ macOS · Apple Silicon · 非官方社区主题
 
 > 当前为开发预览。维护者已公开发布本机测试 DMG（Pre-release），尚未完成独立 Mac 安装、安全及素材授权验收；不属于正式发行版。
 
-## 最新开发进展 · v1.0.0-alpha.2.3
-
-**MAGI Modular System Update / モジュール制御**
-
-| 新增系统 | 功能 |
-| --- | --- |
-| MAGI 三贤人 | CPU、GPU、RAM 实时硬件监控 |
-| 通信雷达 | 本地网关延迟及网络流量 |
-| 数字时钟 / 状态栏 | 时间、硬件、网络及电源信息 |
-| 媒体播放器 | 封面、进度、播放控制，独立后台监督和恢复 |
-| 音频示波器 | 主页系统音频波形及音量显示 |
-| V13 + POST | LOGO 无缝归位、仪表自检演出 |
-| 原生设置面板 | 17 项配置、六页 EVA 风格分类 |
-| 设置入口 | 点击「電力充足」打开设置，仪表不可见时使用侧栏备用入口 |
-
-设置保存后需完整退出 ChatGPT 并重新启动。维护者已验证设置面板和设置入口；全部模块组合及独立 Mac 安装尚未验收。
-
-**下载状态：** Alpha 2.3 源码已保存至发行草稿，新版 DMG 尚待构建验证。以下安装链接仍指向此前公开的 local-test 版，不包含上述新功能。
-
-[完整更新日志 / Full changelog](CHANGELOG.md)
-
 ## 项目介绍
 
-MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，采用克制的红黑配色、直角边框、工业化 HUD 和终端风格设计。它保留原客户端功能，在运行时调整界面，而不是重新制作一个聊天客户端。
+MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，保留原客户端功能，通过运行时换肤重新设计界面，并加入真实的本机监控与媒体控制模块。
 
-## Alpha 2.3 · 新版实机界面
-
-![MAGI Alpha 2.3 新版实机界面](assets/magi-alpha23-home.png)
-
-**设置入口 / SETTINGS ACCESS：** 右侧绿色「電力充足」作战状态仪表同时也是设置按钮。单击即可打开原生 MAGI Settings 面板，调整 17 项模块开关；保存后完全退出 ChatGPT 并重新启动，使配置生效。仪表不可见时，使用侧栏的备用设置入口。
-
-**Click 「電力充足」 (POWER / STANDBY) to open MAGI Settings.** The operation display doubles as a settings button. Save the module configuration and fully restart ChatGPT to apply changes.
-
-## 实机效果展示（此前测试版）
-
-### 01 / 开屏动画 · V13
-
-从 NERV 标识的纵轴旋转，到 MAGI 三核心自检、进度条及进入主界面。
+## 开屏动画 · V13
 
 ![V13 真实开屏动画](assets/boot.gif)
 
-### 02 / 新对话首页
+约十秒的 NERV 启动演出：标识纵轴旋转、MAGI 三核心依次点亮、扫描线与分段进度条。新版加入 LOGO 归位和 POST 仪表自检演出；原 GIF 保留用于展示最初的开屏设计。
 
-红黑工业化界面、NERVGPT 标识、MAGI 控制台及重新设计的输入框。
+## 实机展示 · Alpha 2.3
 
-![新对话首页实机截图](assets/home.png)
+### 图一 / 导航、图表与设置入口
 
-### 03 / 已有对话
+<!-- MAGI_ALPHA23_NAV_CHART_SCREENSHOT -->
 
-侧栏、对话区域、图表与 MAGI HUD 的主题效果。
+- **侧边栏：** NERV 风格导航图标、项目与最近对话的分区、工业警戒条纹、选中状态和边框。
+- **图表：** 调整图表容器、颜色与边框，使数据可视化融入红黑主题；保留原图表的数据及交互。
+- **设置入口：** 单击绿色「電力充足」作战状态仪表即可打开原生 MAGI Settings。仪表不可见时使用侧栏备用入口。17 项模块可独立配置，保存后完全退出 ChatGPT 并重新启动生效。
 
-![已有对话实机开发截图](assets/conversation.png)
+*新版导航及图表场景截图待补；绿色设置仪表可在图二看到。*
 
-> 开屏与首页来自最终主题的真实录屏。已有对话为较早开发版本的实机截图，所有个人聊天标题、项目名称及对话文字均经过遮挡。演示图不是重新绘制的界面；图表细节经过匿名化处理。
+### 图二 / 新聊天 · MAGI 实时控制台
 
-## 我们做了哪些改造
+![Alpha 2.3 新聊天实机界面](assets/magi-alpha23-home.png)
 
-| 模块 | 改造内容 |
+新版首页不只是 EVA 风格的装饰：NERV 标识、低对比度 EVA-02 水印、几何背景、输入框和状态区统一成 MAGI 控制台，并加入实际运行的系统组件。
+
+| 模块 | 实际功能 |
 | --- | --- |
-| 开屏动画 | 约 10 秒的独立 V13 动画；纵轴三维旋转、缩放、扫描线、分段进度条和自检风格 HUD |
-| MAGI 三核心 | MELCHIOR、BALTHASAR、CASPER 依次点亮；动画等待主题就绪后过渡，自检文字为视觉演出，并非系统安全检测 |
-| 新对话首页 | NERV 风格标识、MAGI 控制台、自定义欢迎界面及统一布局 |
-| 整体视觉 | 红黑工业化配色、直角控件、边框、间距及悬停效果 |
-| 侧边栏与顶栏 | 项目导航、聊天记录、模式切换、按钮和选中状态重新适配 |
-| 已有对话 | 用户消息气泡、回答区域、代码块、卡片、图表及底部输入区域的样式调整 |
-| 启动器 | 原生 macOS 应用、内置 Node.js，DMG 拖拽安装设计，不依赖预装 Homebrew 或 Node.js |
-| 恢复原版 | 运行时换肤，不有意改写官方 App 安装包；退出后正常启动官方客户端即可恢复 |
+| MELCHIOR / BALTHASAR / CASPER | 读取本机 CPU、内存、GPU 监控数据，并实时更新 |
+| 通信雷达 | 测量本地网关往返延迟，展示本机网络收发速率；并非 ChatGPT 服务器延迟 |
+| 数字时钟 | 显示本机时间与日期 |
+| 媒体控制 | 读取系统正在播放的媒体信息、封面、进度，并支持上一曲、播放/暂停、下一曲 |
+| 音频示波器 | 采集系统音频，在内存中分析音量和波形；无音频时显示无信号 |
+| 系统状态区 | 结合可用的本机状态数据展示运行情况 |
+| 電力充足 | 作战风格状态显示兼设置按钮 |
+
+POST 自检、扫描线、雷达视觉动效和 NERV 装饰文字属于主题演出，并不代表计算机安全检测或真实作战系统。媒体与音频采集受 macOS 权限及兼容性限制。
+
+### 图三 / 聊天界面 · 元素优化
+
+<!-- MAGI_ALPHA23_CHAT_SCREENSHOT -->
+
+- 统一用户消息、回答区与底部输入框的红黑配色、间距及边角风格。
+- 重新适配代码块、卡片、图表及其他交互组件。
+- 调整界面细节与滚动条，尽量不影响正常阅读和原有聊天功能。
+
+*新版聊天界面截图待补。*
+
+## 版本演进 · 与此前测试版对比
+
+以下保留早期实机截图，专门用于展示本次更新前后的差异，并非 Alpha 2.3 的截图。
+
+| 此前测试版 · 新聊天首页 | Alpha 2.3 · 实时控制台 |
+| --- | --- |
+| ![早期新聊天首页](assets/home.png) | ![Alpha 2.3 新聊天首页](assets/magi-alpha23-home.png) |
+
+此前首页以标识、三核心装饰和输入框为主；Alpha 2.3 增加真实硬件监控、时钟、媒体控制、音频波形、网络雷达、系统状态区、背景与模块设置。
+
+<details>
+<summary>查看早期侧边栏及图表主题实机截图</summary>
+
+![早期对话与图表主题](assets/conversation.png)
+
+早期开发截图，聊天标题、项目名称和对话文字已遮挡。图表细节经过匿名化处理。
+
+</details>
+
+## 本次更新 · v1.0.0-alpha.2.3
+
+- 真实硬件监控与网络、媒体、音频仪表。
+- 17 项模块配置及六页原生 EVA 风格设置面板。
+- 「電力充足」设置入口与备用入口。
+- LOGO 归位与 POST 联动、媒体后台恢复、界面细节优化。
+- 修复设置面板绘制崩溃与后台进程连接问题。
+
+[完整更新日志 / Full changelog](CHANGELOG.md)
+
+Alpha 2.3 的 DMG 与源码已上传至发行草稿，但独立 Mac 安装、完整模块组合和素材许可仍待验收。下方公开下载及 Homebrew 仍为此前 local-test 版本。
 
 ## 技术基础与特别感谢
 
@@ -156,19 +169,13 @@ open -a "MAGI Desktop"
 
 ### Alpha 2.3 — Modular System Update
 
-The maintainer's current preview adds 17 configurable modules, a six-page native EVA-style settings panel, a clickable operation-status display, live hardware/network HUD, media controls with background recovery, audio scope, and linked boot/POST animations. Settings take effect on a full restart. The settings UI and entry have been tested locally; complete module combinations and clean-device installation remain unverified. The source snapshot is stored in a release draft. The download and Homebrew links below still install the earlier local-test DMG, not Alpha 2.3. See the [changelog](CHANGELOG.md).
+The maintainer's current preview adds 17 configurable modules, a six-page native EVA-style settings panel, a clickable operation-status display, live hardware/network HUD, media controls with background recovery, audio scope, and linked boot/POST animations. Settings take effect on a full restart. The settings UI and entry have been tested locally; complete module combinations and clean-device installation remain unverified. The DMG and source snapshot are stored in a release draft. The download and Homebrew links below still install the earlier local-test DMG, not Alpha 2.3. See the [changelog](CHANGELOG.md).
 
-### Showcase (earlier build)
+### Showcase
 
-See the three real captures in the Chinese showcase above: the V13 startup animation and new-chat screen from the final theme recording, plus an anonymized screenshot of an earlier conversation-interface development build. Private chat titles, project names and conversation text have been masked. The media files are being prepared for repository upload.
+The original V13 boot GIF is preserved at the top. The Alpha 2.3 showcase is organized by three functional scenes: navigation/chart styling and settings access; the new-chat live dashboard; and conversation-element refinements. The current new-chat capture shows the actual dashboard. Updated chart and conversation screenshots are pending; older captures are explicitly labeled and retained in the version-comparison section.
 
-### What's changed
-
-- V13 cinematic boot sequence with approximately ten seconds of animation, Y-axis rotation, scaling, scanning and segmented progress.
-- Three MAGI cores (MELCHIOR, BALTHASAR, CASPER), decorative diagnostic HUD and theme-readiness transition.
-- Redesigned new-chat home, logo, welcome area and MAGI console.
-- Red-and-black colors, square controls, themed navigation, top bar, message bubbles, code blocks, cards, charts and composer.
-- Standalone macOS launcher, bundled Node.js, drag-and-drop DMG design and reversible runtime theming. The official application bundle is not intentionally modified.
+The CPU, RAM, GPU, local gateway RTT, network throughput, clock, media controls and audio waveform are based on local system data. Decorative HUD and POST animations are not security diagnostics. Click the green 「電力充足」 display to open MAGI Settings, then save and fully restart ChatGPT to apply the module configuration.
 
 ### Technical foundation and credits
 
