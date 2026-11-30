@@ -39,7 +39,7 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ## Alpha 2.3 · 新版实机界面
 
-<!-- MAGI_ALPHA23_SCREENSHOT -->
+![MAGI Alpha 2.3 新版实机界面](assets/magi-alpha23-home.png)
 
 **设置入口 / SETTINGS ACCESS：** 右侧绿色「電力充足」作战状态仪表同时也是设置按钮。单击即可打开原生 MAGI Settings 面板，调整 17 项模块开关；保存后完全退出 ChatGPT 并重新启动，使配置生效。仪表不可见时，使用侧栏的备用设置入口。
 
