@@ -26,19 +26,15 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 ### 图一 / 侧边栏、图标与设置入口 · NAVIGATION
 
-<!-- MAGI_ALPHA23_NAV_CHART_SCREENSHOT -->
+<p align="center"><img src="assets/magi-alpha23-sidebar.png" alt="Alpha 2.3 侧栏图标与设置入口" width="300"></p>
 
 - **侧边栏：** 新聊天、项目和最近记录重新分区，左侧导航图标、选中状态、直角边框与工业警戒条纹统一采用 NERV 视觉语言。
 - **图标及图表：** 导航图标、按钮及图表容器、配色与边框纳入全局主题，保留原有数据及交互。本图主要展示侧栏图标，具体数据图表未在这一帧出现。
 - **设置入口：** 图一底部的 `MAGI / CONFIG` 是备用设置按钮；图二右侧绿色「電力充足」仪表同样可以点击打开原生 MAGI Settings。17 项模块可独立配置，保存后完全退出 ChatGPT 并重新启动生效。
 
-*图一为侧栏独立实机截图，待上传；绿色设置仪表见图二。*
-
 ### 图二 / 新聊天 · MAGI 实时控制台 · CENTRAL DOGMA
 
-<!-- MAGI_ALPHA23_HOME_SCREENSHOT -->
-![Alpha 2.3 新聊天实机界面](assets/magi-alpha23-home.png)
-<!-- MAGI_ALPHA23_HOME_END -->
+![Alpha 2.3 新聊天实机界面](assets/magi-alpha23-dashboard.png)
 
 新版首页不只是 EVA 风格的装饰：NERV 标识、低对比度 EVA-02 水印、几何背景、输入框和状态区统一成 MAGI 控制台，并加入实际运行的系统组件。
 
@@ -56,7 +52,7 @@ POST 自检、扫描线、雷达视觉动效和 NERV 装饰文字属于主题演
 
 ### 图三 / 聊天界面 · 元素优化 · TERMINAL
 
-<!-- MAGI_ALPHA23_CHAT_SCREENSHOT -->
+![Alpha 2.3 聊天界面实机截图](assets/magi-alpha23-conversation.png)
 
 - **消息与排版：** 用户消息独立红黑容器，回答区保留清晰的标题和正文层级。
 - **代码与交互：** 统一代码块标题栏、语言标识、语法高亮、复制及运行按钮；卡片和图表延续全局主题。
@@ -64,15 +60,13 @@ POST 自检、扫描线、雷达视觉动效和 NERV 装饰文字属于主题演
 
 该图使用专门创建的界面测试对话，不是实际私人聊天。
 
-*新版聊天界面截图待补。*
-
 ## 版本演进 · 与此前测试版对比
 
 以下保留早期实机截图，专门用于展示本次更新前后的差异，并非 Alpha 2.3 的截图。
 
 | 此前测试版 · 新聊天首页 | Alpha 2.3 · 实时控制台 |
 | --- | --- |
-| ![早期新聊天首页](assets/home.png) | ![Alpha 2.3 新聊天首页](assets/magi-alpha23-home.png) |
+| ![早期新聊天首页](assets/home.png) | ![Alpha 2.3 新聊天首页](assets/magi-alpha23-dashboard.png) |
 
 此前首页以标识、三核心装饰和输入框为主；Alpha 2.3 增加真实硬件监控、时钟、媒体控制、音频波形、网络雷达、系统状态区、背景与模块设置。
 
@@ -177,7 +171,7 @@ The maintainer's current preview adds 17 configurable modules, a six-page native
 
 ### Showcase
 
-The original V13 boot GIF is preserved at the top. The Alpha 2.3 showcase is organized by three functional scenes: navigation/chart styling and settings access; the new-chat live dashboard; and conversation-element refinements. The current new-chat capture shows the actual dashboard. Updated sidebar, home and conversation captures are being added; older captures are explicitly labeled and retained in the version-comparison section.
+The original V13 boot GIF is preserved at the top. The Alpha 2.3 showcase is organized by three functional scenes: navigation/chart styling and settings access; the new-chat live dashboard; and conversation-element refinements. All three new screenshots show the maintainer’s actual Alpha 2.3 interface. Older captures are explicitly labeled and retained in the version-comparison section.
 
 The CPU, RAM, GPU, local gateway RTT, network throughput, clock, media controls and audio waveform are based on local system data. Decorative HUD and POST animations are not security diagnostics. Click the green 「電力充足」 display to open MAGI Settings, then save and fully restart ChatGPT to apply the module configuration.
 
