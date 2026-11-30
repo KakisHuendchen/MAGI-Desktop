@@ -6,17 +6,38 @@
 
 macOS · Apple Silicon · 非官方社区主题
 
-[简体中文](#项目介绍) · [English](#english) · [下载 / Releases](https://github.com/shazhudao1412/MAGI-Desktop/releases)
+[简体中文](#项目介绍) · [English](#english) · [更新日志 / Changelog](CHANGELOG.md) · [下载 / Releases](https://github.com/KakisHuendchen/MAGI-Desktop/releases)
 
 </div>
 
 > 当前为开发预览。维护者已公开发布本机测试 DMG（Pre-release），尚未完成独立 Mac 安装、安全及素材授权验收；不属于正式发行版。
 
+## 最新开发进展 · v1.0.0-alpha.2.3
+
+**MAGI Modular System Update / モジュール制御**
+
+| 新增系统 | 功能 |
+| --- | --- |
+| MAGI 三贤人 | CPU、GPU、RAM 实时硬件监控 |
+| 通信雷达 | 本地网关延迟及网络流量 |
+| 数字时钟 / 状态栏 | 时间、硬件、网络及电源信息 |
+| 媒体播放器 | 封面、进度、播放控制，独立后台监督和恢复 |
+| 音频示波器 | 主页系统音频波形及音量显示 |
+| V13 + POST | LOGO 无缝归位、仪表自检演出 |
+| 原生设置面板 | 17 项配置、六页 EVA 风格分类 |
+| 设置入口 | 点击「電力充足」打开设置，仪表不可见时使用侧栏备用入口 |
+
+设置保存后需完整退出 ChatGPT 并重新启动。维护者已验证设置面板和设置入口；全部模块组合及独立 Mac 安装尚未验收。
+
+**下载状态：** Alpha 2.3 源码已保存至发行草稿，新版 DMG 尚待构建验证。以下安装链接仍指向此前公开的 local-test 版，不包含上述新功能。
+
+[完整更新日志 / Full changelog](CHANGELOG.md)
+
 ## 项目介绍
 
 MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，采用克制的红黑配色、直角边框、工业化 HUD 和终端风格设计。它保留原客户端功能，在运行时调整界面，而不是重新制作一个聊天客户端。
 
-## 实机效果展示
+## 实机效果展示（此前测试版）
 
 ### 01 / 开屏动画 · V13
 
@@ -77,7 +98,7 @@ MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动�
 
 请先安装官方 ChatGPT，并使用自己的账号登录。其他版本的兼容性不作保证。
 
-## 安装方式
+## 安装方式（此前公开测试版）
 
 **当前已开放实验性测试版安装渠道，不属于已完成正式验收的发行版。** 仅限 Apple Silicon ARM64；macOS 26.5（26.5.0）为本机测试环境，26.6.2 已开放实验性安装测试，尚未验证运行兼容性；请先安装官方 ChatGPT 并登录自己的账号。记录的客户端版本为 26.1120.50957（Build 30866）。
 
@@ -91,7 +112,7 @@ brew install --cask shazhudao1412/tap/magi-desktop
 
 ### 方式二：直接下载 DMG
 
-[下载 macOS ARM64 测试版 DMG](https://github.com/shazhudao1412/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg) · [发行说明](https://github.com/shazhudao1412/MAGI-Desktop/releases/tag/v1.0.0-local-test) · [SHA-256](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)
+[下载 macOS ARM64 测试版 DMG](https://github.com/KakisHuendchen/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg) · [发行说明](https://github.com/KakisHuendchen/MAGI-Desktop/releases/tag/v1.0.0-local-test) · [SHA-256](checksums/MAGI-Desktop-v1.0.0-arm64-local-test.dmg.sha256)
 
 打开 DMG，将 MAGI Desktop.app 拖入 Applications。无需预装 Node.js 或 Homebrew。
 
@@ -125,7 +146,11 @@ open -a "MAGI Desktop"
 
 **MAGI Desktop** is an independent, EVA-02-inspired runtime theme and launcher for ChatGPT Desktop on macOS, with a restrained red-and-black industrial interface.
 
-### Showcase
+### Alpha 2.3 — Modular System Update
+
+The maintainer's current preview adds 17 configurable modules, a six-page native EVA-style settings panel, a clickable operation-status display, live hardware/network HUD, media controls with background recovery, audio scope, and linked boot/POST animations. Settings take effect on a full restart. The settings UI and entry have been tested locally; complete module combinations and clean-device installation remain unverified. The source snapshot is stored in a release draft. The download and Homebrew links below still install the earlier local-test DMG, not Alpha 2.3. See the [changelog](CHANGELOG.md).
+
+### Showcase (earlier build)
 
 See the three real captures in the Chinese showcase above: the V13 startup animation and new-chat screen from the final theme recording, plus an anonymized screenshot of an earlier conversation-interface development build. Private chat titles, project names and conversation text have been masked. The media files are being prepared for repository upload.
 
@@ -149,7 +174,7 @@ Visual inspiration: *Neon Genesis Evangelion*. This fan project is not affiliate
 
 Recorded local test target: macOS 26.5, Apple Silicon ARM64, ChatGPT Desktop 26.1120.50957 (build 30866). Other versions remain untested. Install the official ChatGPT client first and use your own account.
 
-The local-test build is available as an experimental public pre-release, not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) is enabled for macOS 26.5 and 26.6.2 on ARM64. macOS 26.6.2 is allowed for experimental testing only; runtime compatibility remains unverified. Install with `brew install --cask shazhudao1412/tap/magi-desktop`, or [download the DMG](https://github.com/shazhudao1412/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg). The asset URL and SHA-256 match GitHub release metadata; independent Mac installation, security and artwork permission reviews remain pending.
+The local-test build is available as an experimental public pre-release, not a production release. The [Homebrew tap](https://github.com/shazhudao1412/homebrew-tap) is enabled for macOS 26.5 and 26.6.2 on ARM64. macOS 26.6.2 is allowed for experimental testing only; runtime compatibility remains unverified. Install with `brew install --cask shazhudao1412/tap/magi-desktop`, or [download the DMG](https://github.com/KakisHuendchen/MAGI-Desktop/releases/download/v1.0.0-local-test/MAGI-Desktop-v1.0.0-arm64-local-test.dmg). The asset URL and SHA-256 match GitHub release metadata; independent Mac installation, security and artwork permission reviews remain pending.
 
 The test build is ad-hoc signed and not notarized. macOS may allow per-app approval under System Settings → Privacy & Security after reviewing the source and risks. Never disable Gatekeeper globally.
 
