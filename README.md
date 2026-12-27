@@ -14,9 +14,17 @@ macOS · Apple Silicon · 非官方社区主题
 
 ## MAGI 1.1 · 源码预览
 
-[查看源码和构建步骤](desktop/README.md) · [模拟测试](desktop/tests) · [更新日志](CHANGELOG.md)
+**[从 Alpha 2.3 升级到 1.1，逐项对照](desktop/UPGRADE-1.1.md)** · [查看源码和构建步骤](desktop/README.md) · [模拟测试](desktop/tests) · [更新日志](CHANGELOG.md)
 
 本次重点是长对话和窗口缩放。仪表更新只改动自己的读数，窗口变窄时收起仪表并暂停对应采样。菜单栏可随时暂停和恢复主题。启动器支持 AppPorts 的实际应用路径，使用专用调试管道，不再注册登录项或监听固定端口。
+
+| 常见问题 | 1.1 的变化 |
+| --- | --- |
+| 打开后要等十秒 | 取消强制开屏和自检，可选短暂淡入 |
+| 聊得越久越卡 | 旧版刷新仪表可能重扫整页。现在只更新有变化的读数，繁忙时合并待发数据 |
+| 仪表挡住正文 | 窄窗口自动收起仪表，无可见仪表时停止对应采样 |
+| 关闭后还有后台任务 | 不新增登录项，取消媒体常驻重连。旧版已注册的服务需另行停用 |
+| 升级后少了哪些功能 | 取消播放控制和网关延迟探测，媒体与音频默认关闭。菜单栏改为 15 项设置 |
 
 **本机验证环境**为 Apple Silicon、macOS 26.5 和 ChatGPT 26.1218.51550（48034）。准备好 Xcode Command Line Tools 和 Node.js 26 后，在仓库根目录运行以下命令。
 
@@ -210,7 +218,7 @@ open -a "MAGI Desktop"
 
 ### 1.1 source preview
 
-[Source and build instructions](desktop/README.md) · [Tests](desktop/tests)
+[Changes and migration guide (中文)](desktop/UPGRADE-1.1.md) · [Source and build instructions](desktop/README.md) · [Tests](desktop/tests)
 
 The 1.1 launcher resolves AppPorts targets, checks the client signature and uses a private debugging pipe. The HUD pauses sampling when hidden. The menu bar lets you pause the theme without quitting the client. Local testing used ChatGPT 26.1218.51550 (48034) on Apple Silicon with macOS 26.5.
 
