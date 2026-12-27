@@ -1,0 +1,5 @@
+/build/
+/deps/
+/node/
+*.app/
+.DS_Store

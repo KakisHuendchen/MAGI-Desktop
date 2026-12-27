@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 350">
+
+      <g fill="none" stroke="#eb7147">
+
+        <path stroke-width="3"
+          d="M24 8H240L292 60V278L232 338H24L8 322V24Z"/>
+
+        <path stroke-width="1"
+          d="M36 19H234L280 65V271L226 326H36"/>
+
+        <path stroke-width="5"
+          d="M8 108V45L45 8M292 232V278L232 338"/>
+
+        <path stroke-width="12"
+          d="M208 19L280 91M228 19L280 71"/>
+
+        <path stroke-width="1"
+          d="M25 74H180M25 280H276"/>
+
+      </g>
+
+      <g fill="#ef754a"
+         font-family="Menlo,monospace">
+
+        <text x="26" y="44"
+              font-size="12"
+              letter-spacing="3">
+          EVANGELION
+        </text>
+
+        <text x="150" y="246"
+              text-anchor="middle"
+              font-size="196"
+              font-weight="900"
+              letter-spacing="-19">
+          02
+        </text>
+
+        <text x="26" y="300"
+              font-size="11"
+              letter-spacing="2">
+          PRODUCTION MODEL
+        </text>
+
+        <text x="26" y="315"
+              font-size="9"
+              letter-spacing="2">
+          NERV / UNIT-02
+        </text>
+
+      </g>
+
+    </svg>

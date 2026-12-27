@@ -1,5 +1,9 @@
 # Third-party notices — release preparation
 
+## 1.1 source preview
+
+The `desktop/` directory includes a geometric M mark in `src/mark.svg`. The default build references a local Node.js 26 runtime. No Node.js, ChatGPT, or monitoring binaries are committed. Optional helpers include `macmon`, `media-control` and `audiotee`. Review the specific version, license and notices of each locally supplied dependency before distributing a build. The earlier package and artwork notes below remain applicable to the historical previews.
+
 ## Bundled runtime in the local test installer
 
 - Node.js v26.13.0: https://github.com/nodejs/node

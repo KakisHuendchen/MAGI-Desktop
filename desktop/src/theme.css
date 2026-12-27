@@ -1,0 +1,107 @@
+/* MAGI 1.1 · variables supplied by the 26.1218 desktop shell */
+html[data-magi11], html[data-magi11] body {
+  color-scheme:dark!important;
+  --wallpaper-average-color:#432429!important;
+  --chat-background-color:#0c0c0e!important;
+  --color-token-bg-primary:#0c0c0e!important;
+  --color-token-main-surface-primary:#0c0c0e!important;
+  --app-color-background-surface:#0c0c0e!important;
+  --app-color-background-shell:#181517!important;
+  --app-color-background-surface-under:#151315!important;
+  --app-color-background-card:#211b1e!important;
+  --app-color-background-control:#34262a!important;
+  --app-color-background-elevated-primary:#211b1e!important;
+  --app-color-background-elevated-primary-opaque:#211b1e!important;
+  --app-color-background-elevated-secondary:#302428!important;
+  --app-color-background-elevated-secondary-opaque:#302428!important;
+  --app-color-background-elevated-tertiary-opaque:#3a2c30!important;
+  --main-surface-primary:#0c0c0e!important;
+  --main-surface-secondary:#211b1e!important;
+  --main-surface-tertiary:#302428!important;
+  --color-surface-canvas:#0c0c0e!important;
+  --color-surface-primary:#0c0c0e!important;
+  --color-surface-default:#0c0c0e!important;
+  --color-surface-elevated:#211b1e!important;
+  --color-surface-elevated-secondary:#302428!important;
+  --color-surface-secondary:#181517!important;
+  --color-surface-tertiary:#302428!important;
+  --color-surface-card:#211b1e!important;
+  --color-token-bg-secondary:#211b1e!important;
+  --color-token-bg-tertiary:#302428!important;
+  --color-token-side-bar-background:#181517!important;
+  --app-shell-panel-background:#181517!important;
+  --app-shell-sidebar-docked-background:#181517!important;
+  --app-shell-sidebar-popover-background:#211a1d!important;
+  --app-shell-sidebar-divider:#593338!important;
+  --app-shell-header-brand-color:#ee7959!important;
+  --sidebar-surface-primary:#181517!important;
+  --sidebar-surface-secondary:#211a1d!important;
+  --color-background-user-message:#47252b!important;
+  --color-background-user-message-compact:#47252b!important;
+  --user-message-background-color:#47252b!important;
+  --color-text-user-message:#f7e9e5!important;
+  --user-message-text-color:#f7e9e5!important;
+  --color-button-accent:#bb3942!important;
+  --color-button-accent-hover:#d54d52!important;
+  --codex-theme-accent-color:#cf5149!important;
+  --codex-base-accent:#bb3942!important;
+  --codex-theme-accent-text:#f09986!important;
+  --codex-theme-accent-icon:#ec785b!important;
+  --codex-theme-accent-background-subtle:#76313944!important;
+  --app-color-background-accent:#bd3c40!important;
+  --app-color-icon-accent:#dc6055!important;
+  --app-color-icon-primary:#f0dcd3!important;
+  --app-color-icon-secondary:#ceada1!important;
+  --app-color-text-accent:#f09986!important;
+  --color-text-accent:#f09986!important;
+  --color-token-text-link-foreground:#f09986!important;
+  --link-primary-text-color:#f09986!important;
+  --color-token-text-primary:#f7e9e5!important;
+  --app-color-text-primary:#f7e9e5!important;
+  --color-text-primary:#f7e9e5!important;
+  --text-primary:#f7e9e5!important;
+  --color-token-text-secondary:#cdbfbb!important;
+  --app-color-text-secondary:#cdbfbb!important;
+  --color-text-secondary:#cdbfbb!important;
+  --text-secondary:#cdbfbb!important;
+  --color-token-text-tertiary:#b9a6a0!important;
+  --app-color-text-tertiary:#b9a6a0!important;
+  --color-text-tertiary:#b9a6a0!important;
+  --text-tertiary:#b9a6a0!important;
+  --color-background-activity-rail-selected:#492127!important;
+  --color-background-mode-toggle-selected:#45282e!important;
+  --color-token-interactive-bg-secondary-selected:#76313944!important;
+  --color-token-interactive-bg-secondary-hover:#76313926!important;
+  --color-token-dropdown-background:#282024!important;
+  --menu-background-color:#282024!important;
+  --codeblock-background-color:#151316!important;
+  background-color:#0c0c0e!important;
+  color:#f7e9e5!important;
+}
+html[data-magi11] ::selection{color:white;background:#863b43}
+html[data-magi11] :is([data-app-shell-main-pane],main[data-app-shell-main-surface]) {
+  background-color:#0c0c0e!important;color:#f7e9e5;
+}
+html[data-magi11] :is(aside.app-shell-left-panel,#app-shell-sidebar){
+  background-color:#181517!important;color:#ebddd6;
+}
+html[data-magi11-details] aside.app-shell-left-panel{box-shadow:inset -1px 0 #633438!important}
+html[data-magi11-details] :is(.sidebar-navigation,#app-shell-sidebar) :is([aria-selected="true"],[aria-current="page"],[data-selected="true"]) {
+  background-color:#442329!important;box-shadow:inset 2px 0 #e65d48;border-radius:3px;
+}
+html[data-magi11-scrollbar],html[data-magi11-scrollbar] :is(.thread-scroll-container,.sidebar-navigation,[data-app-shell-main-pane]){
+  scrollbar-color:#91504a transparent;
+}
+html[data-magi11-composer] :is([data-composer-body],[class*="ComposerLayoutBody-"]){
+  --composer-background-color:#28181d!important;--color-background-composer-action-bar:#28181d!important;
+  --color-background-composer-surface:#28181d!important;
+  background-color:#28181d!important;border-radius:6px!important;color:#f7e9e5!important;
+  box-shadow:inset 0 0 0 1px #8f3f3e, inset 3px 0 #af473c!important;
+}
+html[data-magi11-composer] :is([data-composer-body],[class*="ComposerLayoutBody-"]):focus-within {
+  box-shadow:inset 0 0 0 1px #d0645b,inset 3px 0 #e66c4a!important;
+}
+html[data-magi11-composer] :is([data-composer-body],[class*="ComposerLayoutBody-"]) .ProseMirror{
+  color:#f7e9e5!important;caret-color:#ff976e!important;
+}
+html[data-magi11-composer] [data-composer-body] [data-placeholder]::before{color:#bfaeaa!important}

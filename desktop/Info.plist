@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDisplayName</key><string>MAGI 1.1</string>
+<key>CFBundleName</key><string>MAGI 1.1</string>
+<key>CFBundleExecutable</key><string>MAGILauncher</string>
+<key>CFBundleIdentifier</key><string>com.magi.desktop.optimized</string>
+<key>CFBundleIconFile</key><string>MAGI.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
+<key>CFBundleVersion</key><string>1100</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>NSAudioCaptureUsageDescription</key><string>仅启用音频示波器时，在本机绘制系统音频频谱。</string>
+</dict></plist>

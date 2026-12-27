@@ -12,11 +12,34 @@ macOS · Apple Silicon · 非官方社区主题
 
 > 当前为开发预览。维护者已公开发布本机测试 DMG（Pre-release），尚未完成独立 Mac 安装、安全及素材授权验收；不属于正式发行版。
 
+## MAGI 1.1 · 源码预览
+
+[查看源码和构建步骤](desktop/README.md) · [模拟测试](desktop/tests) · [更新日志](CHANGELOG.md)
+
+本次重点是长对话和窗口缩放。仪表更新只改动自己的读数，窗口变窄时收起仪表并暂停对应采样。菜单栏可随时暂停和恢复主题。启动器支持 AppPorts 的实际应用路径，使用专用调试管道，不再注册登录项或监听固定端口。
+
+**本机验证环境**为 Apple Silicon、macOS 26.5 和 ChatGPT 26.1218.51550（48034）。准备好 Xcode Command Line Tools 和 Node.js 26 后，在仓库根目录运行以下命令。
+
+```bash
+cd desktop
+bash build.sh
+open "build/MAGI 1.1.app"
+```
+
+在模拟页面中连续更新 40 次文字，记录主题调用 `getBoundingClientRect()` 的次数。以下是同一台 Mac 上一次测试的结果。
+
+| 模拟消息块 | 旧版基础主题 | 1.1 本地测试版 |
+| --- | ---: | ---: |
+| 25 | 3,372 | 2 |
+| 650 | 78,372 | 2 |
+
+这些数字只反映主题读取元素位置的次数。整机速度和真实长会话的表现仍需进一步测试。公开源码使用几何 M 标志，第三方采样工具需自行提供。**下方截图、DMG 和 Homebrew 安装方式对应旧版 Alpha 2.3。** 1.1 暂仅提供源码。
+
 ## Alpha 2.3 快速下载
 
 **当前公开测试版：v1.0.0-alpha.2.3**
 
-[下载新版 DMG](https://github.com/KakisHuendchen/MAGI-Desktop/releases/download/v1.0.0-alpha.2.3/MAGI-Desktop-v1.0.0-alpha.2.3-arm64.dmg) · [Release](https://github.com/KakisHuendchen/MAGI-Desktop/releases/tag/v1.0.0-alpha.2.3) · [更新日志](CHANGELOG.md)
+[下载 Alpha 2.3 DMG](https://github.com/KakisHuendchen/MAGI-Desktop/releases/download/v1.0.0-alpha.2.3/MAGI-Desktop-v1.0.0-alpha.2.3-arm64.dmg) · [Release](https://github.com/KakisHuendchen/MAGI-Desktop/releases/tag/v1.0.0-alpha.2.3) · [更新日志](CHANGELOG.md)
 
 ```bash
 brew install --cask KakisHuendchen/tap/magi-desktop
@@ -36,7 +59,7 @@ brew upgrade --cask magi-desktop
 
 MAGI Desktop 是一个面向 macOS ChatGPT 桌面客户端的独立主题启动器。灵感来自《新世纪福音战士》中的 MAGI 超级计算机和 EVA-02，保留原客户端功能，通过运行时换肤重新设计界面，并加入真实的本机监控与媒体控制模块。
 
-## 开屏动画 · V13
+## Alpha 2.3 开屏动画 · V13
 
 ![V13 真实开屏动画](assets/boot.gif)
 
@@ -99,7 +122,7 @@ POST 自检、扫描线、雷达视觉动效和 NERV 装饰文字属于主题演
 
 </details>
 
-## 本次更新 · v1.0.0-alpha.2.3
+## 历史更新 · v1.0.0-alpha.2.3
 
 - 真实硬件监控与网络、媒体、音频仪表。
 - 17 项模块配置及六页原生 EVA 风格设置面板。
@@ -125,7 +148,7 @@ Alpha 2.3 已作为公开测试版发行，支持 DMG 下载及 Homebrew 安装�
 
 视觉设计致敬《新世纪福音战士》及其创作团队。本项目并非 OpenAI、khara 或其他权利人的官方产品，也不代表其认可或授权。
 
-## 兼容性
+## Alpha 2.3 兼容性
 
 | 项目 | 当前测试构建 |
 | --- | --- |
@@ -171,7 +194,7 @@ open -a "MAGI Desktop"
 
 保存工作并彻底退出 ChatGPT（Command + Q），再正常打开官方 ChatGPT。Alpha 2.3 支持按住 Option 启动以直接进入设置面板。卸载时将 MAGI Desktop.app 移入废纸篓；可自行检查其应用支持目录。不要删除官方 ChatGPT 的数据目录。
 
-## 安全、隐私与发布说明
+## Alpha 2.3 安全、隐私与发布说明
 
 主题通过本地 CDP 调试接口工作。即使接口仅监听回环地址，也不等于经过身份验证；其他本机程序可能访问调试接口。请勿向其他设备暴露该端口，不用时退出客户端。端口身份校验、超时及退出恢复仍需完成发布验收。
 
@@ -185,9 +208,17 @@ open -a "MAGI Desktop"
 
 **MAGI Desktop** is an independent, EVA-02-inspired runtime theme and launcher for ChatGPT Desktop on macOS, with a restrained red-and-black industrial interface.
 
+### 1.1 source preview
+
+[Source and build instructions](desktop/README.md) · [Tests](desktop/tests)
+
+The 1.1 launcher resolves AppPorts targets, checks the client signature and uses a private debugging pipe. The HUD pauses sampling when hidden. The menu bar lets you pause the theme without quitting the client. Local testing used ChatGPT 26.1218.51550 (48034) on Apple Silicon with macOS 26.5.
+
+With Xcode Command Line Tools and Node.js 26 installed, run `cd desktop && bash build.sh` from the repository root. Open `desktop/build/MAGI 1.1.app`. This preview uses a geometric M mark. Optional monitoring helpers are supplied locally. The screenshots, DMG, Homebrew instructions and loopback debugging notes below describe Alpha 2.3.
+
 ### Alpha 2.3 — Modular System Update
 
-The maintainer's current preview adds 17 configurable modules, a six-page native EVA-style settings panel, a clickable operation-status display, live hardware/network HUD, media controls with background recovery, audio scope, and linked boot/POST animations. Settings take effect on a full restart. The settings UI and entry have been tested locally; complete module combinations and clean-device installation remain unverified. Alpha 2.3 is available as a public pre-release through DMG downloads and Homebrew. See the [changelog](CHANGELOG.md).
+Alpha 2.3 adds 17 configurable modules, a six-page native EVA-style settings panel, a clickable operation-status display, live hardware/network HUD, media controls with background recovery, audio scope, and linked boot/POST animations. Settings take effect on a full restart. The settings UI and entry have been tested locally; complete module combinations and clean-device installation remain unverified. Alpha 2.3 is available as a public pre-release through DMG downloads and Homebrew. See the [changelog](CHANGELOG.md).
 
 ### Showcase
 
